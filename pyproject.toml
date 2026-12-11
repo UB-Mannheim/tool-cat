@@ -1,6 +1,6 @@
 [project]
 name = "tool-cat"
-version = "0.1.0"
+version = "0.1.1"
 description = "Bilingual (English/German) generative AI tools for teaching and creating Open Educational Resources, delivered as a simple Hugo website."
 readme = "README.md"
 authors = [
@@ -8,7 +8,7 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "hugo>=0.169.0",
+    "hugo>=0.172.0",
     "openpyxl>=3.1.5",
 ]
 
