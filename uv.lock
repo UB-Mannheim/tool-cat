@@ -117,7 +117,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "hugo", specifier = ">=0.171.0" },
+    { name = "hugo", specifier = ">=0.172.0" },
     { name = "openpyxl", specifier = ">=3.1.5" },
 ]
 
