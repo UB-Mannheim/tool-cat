@@ -8,6 +8,12 @@
   {{- range hugo.Sites }}
   <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Home.Permalink }}">
   {{- end }}
+  {{- with resources.Get "img/favicon.svg" | minify | fingerprint }}
+  <link rel="icon" href="{{ .RelPermalink }}" type="image/svg+xml">
+  {{- end }}
+  {{- with resources.Get "img/apple-touch-icon.png" | fingerprint }}
+  <link rel="apple-touch-icon" href="{{ .RelPermalink }}">
+  {{- end }}
   {{- /* Without JavaScript every card is listed and the search and filters stay hidden. */}}
   <script>document.documentElement.classList.add("js")</script>
   {{- with resources.Get "css/main.css" | minify | fingerprint }}
