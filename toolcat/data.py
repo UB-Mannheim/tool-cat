@@ -1,3 +1,4 @@
+import csv
 import json
 import re
 import unicodedata
@@ -141,7 +142,7 @@ def _vocab(lists):
     ]
 
 
-def load(xlsx_path):
+def load(xlsx_path: Path):
     """
     Read, validate and normalise the workbook at `xlsx_path`. Return (tools, vocab, issues).
 
@@ -181,6 +182,7 @@ def load(xlsx_path):
         try:
             picklists = _picklists(wb["picklists"])
             rows = list(_rows(wb["tools"]))
+            write_csv(rows, xlsx_path.parent.joinpath("genai_tools.csv"))  # Write .csv from the .xslx
         finally:
             wb.close()  # read-only workbooks keep the file open until closed
 
@@ -249,8 +251,22 @@ def load(xlsx_path):
     return tools, vocab, issues
 
 
-def write(tools, vocab, out_dir):
+def ensure_dir(out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+
+
+def write(tools, vocab, out_dir):
+    ensure_dir(out_dir)
     for name, data in (("tools.json", tools), ("vocab.json", vocab)):
         (out_dir / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def write_csv(rows, csv_path : Path):
+    header = list(rows[0][1])
+    with open(csv_path, "w", encoding="utf-8") as csvfile:
+        writer = csv.DictWriter(csvfile, fieldnames=header, delimiter=";", quoting=csv.QUOTE_ALL)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row[1])
+        

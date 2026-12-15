@@ -43,7 +43,7 @@ def main():
     if args.command == "check":
         return
 
-    # Write the .json content
+    # Write the .json and .csv content
     data.write(tools, vocab, SITE / "data")
 
     if args.command == "build":
