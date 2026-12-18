@@ -264,8 +264,8 @@ def write(tools, vocab, out_dir):
 
 def write_csv(rows, csv_path : Path):
     header = list(rows[0][1])
-    with open(csv_path, "w", encoding="utf-8") as csvfile:
-        writer = csv.DictWriter(csvfile, fieldnames=header, delimiter=";", quoting=csv.QUOTE_ALL)
+    with open(csv_path, "w", encoding="utf-8", newline="") as csvfile:
+        writer = csv.DictWriter(csvfile, fieldnames=header, quoting=csv.QUOTE_ALL)
         writer.writeheader()
         for row in rows:
             writer.writerow(row[1])
