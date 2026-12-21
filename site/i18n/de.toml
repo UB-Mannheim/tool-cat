@@ -12,6 +12,9 @@ browse = "Tools filtern"
 visit_tool = "öffnet die Website des Tools"
 language_switch = "Sprache"
 
+# Lizenz und Zitiervorschlag in der Fußzeile (Zitat passend zu CITATION.cff halten)
+license_note = "Alle Metadaten auf dieser Seite sind lizenziert unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Zitiervorschlag: Schmidt, T. (2026). *Tool-Cat*. Universität Mannheim. [https://ub-mannheim.github.io/tool-cat/](https://ub-mannheim.github.io/tool-cat/)"
+
 # Alternativtexte der Logos in der Fußzeile
 logo_uma = "Universität Mannheim"
 logo_ub = "Universitätsbibliothek Mannheim"

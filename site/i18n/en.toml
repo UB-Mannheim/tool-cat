@@ -13,6 +13,9 @@ browse = "Filter tools"
 visit_tool = "opens the tool's website"
 language_switch = "Language"
 
+# License and suggested citation in the footer (keep the citation in line with CITATION.cff)
+license_note = "All metadata on this site is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Suggested citation: Schmidt, T. (2026). *Tool-Cat*. University of Mannheim. [https://ub-mannheim.github.io/tool-cat/](https://ub-mannheim.github.io/tool-cat/)"
+
 # Alt texts of the logos in the footer
 logo_uma = "University of Mannheim"
 logo_ub = "Mannheim University Library"

@@ -290,11 +290,13 @@ html.js .app:not(.open):has(#browse:hover) .card.top { --tilt: 1deg; --dy: -8px;
 .empty { padding: 3rem 1rem; text-align: center; border: 2px dashed var(--edge); border-radius: var(--radius); }
 .empty p { margin-bottom: 1rem; font: 800 1.4rem var(--font-display); }
 
-/* Footer: the logos on the right, in the closed and the open layout alike. */
+/* Footer: license and citation on the left, the logos on the right, in the closed and the open layout alike. */
 .site-footer {
   display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 1rem 2rem;
   padding-block: 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); border-top: 2px dotted var(--line);
 }
+/* Takes the space beside the logos, and moves above them when that gets too narrow. */
+.footer-note { flex: 1 1 20rem; max-width: 85ch; margin-right: auto; color: var(--muted); font-size: 0.8rem; overflow-wrap: anywhere; }
 .footer-logos { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 1rem 2rem; }
 .footer-logos li, .footer-logos a { display: flex; }
 .footer-logos a { border-radius: 0.5rem; }
@@ -313,6 +315,7 @@ html.js .app:not(.open):has(#browse:hover) .card.top { --tilt: 1deg; --dy: -8px;
 
 @media (max-width: 40rem) {
   .site-footer, .footer-logos { justify-content: center; }
+  .footer-note { flex-basis: 100%; margin-inline: auto; text-align: center; }
   .goals .chip { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
   .goals .chips { gap: 0.4rem; }
   html.js .app:not(.open) .deck { width: min(19rem, 100% - 4rem); }
